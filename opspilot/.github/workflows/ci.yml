@@ -1,0 +1,20 @@
+name: OpsPilot CI
+on: [push, pull_request]
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          pip install -e ".[dev]"
+          python -m spacy download en_core_web_sm
+      - name: Generate synthetic data & run tests
+        run: |
+          python data/generate_synthetic_data.py
+          ruff check src/ tests/
+          pytest -v
+          python -m opspilot.eval.run_all

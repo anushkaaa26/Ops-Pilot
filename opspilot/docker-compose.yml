@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: opspilot
+      POSTGRES_PASSWORD: opspilot_dev_password
+      POSTGRES_DB: opspilot
+    ports:
+      - "5432:5432"
+  qdrant:
+    image: qdrant/qdrant:v1.8.3
+    ports:
+      - "6333:6333"
